@@ -82,6 +82,12 @@ expression with no trailing semicolon. Example tool arguments:
 }
 ```
 
+Two traps (2026-11-06): a function expression such as `async () => {...}` is only *called*
+when `args` is passed; without `args` the tool returns `undefined` and nothing ran, so pass
+`args: {}`. And top-level code runs in the page's global scope: `const top = ...` (or `name`,
+`status`, `parent`...) fails with `SyntaxError: Identifier 'top' has already been declared`;
+use the function form or other names.
+
 To run a long repo script without pasting it, keep the file as one
 function expression and load it from disk (needs `serve_local.py`):
 `async (a) => { const f = (0, eval)(await bb.localText('scripts/x.js')); return await f(a); }`
