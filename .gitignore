@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.ann.json
+*.qti.zip
+*.expect.json
