@@ -282,6 +282,35 @@ from disk before touching Blackboard.
 (First done 2026-09-15 on CSCI 1101 with an ad-hoc receiver; 32 attempts
 from 10 students. `bb.saveLocal` replaced the receiver on 2026-09-17.)
 
+## Pulling a test's results for grading (2026-12-02)
+
+`scripts/export_test.js` does the whole export above in one
+`browser_evaluate`: pass the file's text as `expression`, `args`
+`{course, column, assessment, content}`, an absolute `saveTo` and
+`timeoutMs: 60000`. Plain GETs with the tab's cookie, so neither bb.js nor
+the XSRF token is needed, and it works in the user's own active tab
+(`browser_use_active_tab`, only when the user asks for it). The ids come
+from the content item (`contentHandler.assessmentId`, `gradeColumnId`).
+
+What the answers route gives: one result per question **as the student
+saw it**, pools and question blocks already resolved to the drawn
+question (its `title`, `points`, `questionText`, `answers`). Choice
+questions: `givenAnswer` is a list of booleans in the stored option order,
+with `correct` / `partiallyCorrect`. Fill-in: `givenAnswers` by blank. Essays:
+`givenAnswer.rawText` (HTML) and `displayText`. Essay-only tests leave every
+attempt `NeedsGrading` with `score` 0, and the export carries no
+per-question score.
+
+**Essay text needs a parser.** The Ultra editor stores a pasted program as
+one `<pre>` or `<p>` per line, sometimes with `<br>` or newlines inside one
+`<pre>`. Leading spaces become `&nbsp;`, and pasting often halves the
+indentation. A line that starts "1." may turn into `<ol><li>`. Stripping
+tags without ending a line at `</pre>` glued whole programs onto one line.
+`scripts/essay_text.py` (`h2t`, standard library only) keeps the student's
+lines. Checked against the source the students ran: 37 programs line for
+line. Its CLI writes one Markdown file per student with every answer:
+`python -I essay_text.py <export.json> <out dir>`.
+
 ## Student Preview
 
 The real test for anything students see. Enter Student Preview from the

@@ -165,6 +165,7 @@ boot again when the helper changes or the course tab navigates.
 | Banks, QTI | `bank` · `banks()` · `importQtiFromLocal(path)` · `verifyBank(id, expectPath)` · `exportQti(id)` · `task(id)` |
 | Other items | `discussion` · `journal` · `goals()` · `align(contentId, goalIds)` |
 | Badges | `badge.list counts create patch publish remove` |
+| Beside bb.js | `scripts/export_test.js` (one test's full results: evaluate + saveTo, no helper needed) · `scripts/essay_text.py` (essay HTML -> the student's lines; per-student answer files) |
 
 Read the function's comment in `scripts/bb.js` before first use; most
 carry the trap that shaped them.
@@ -178,7 +179,7 @@ carry the trap that shaped them.
 | Tests, knowledge checks, practice tests, assignments: creating, every settings field, feedback release, questions by type, pools, copying and repairing questions, the text students see | `references/assessments.md` |
 | Question files, `make_qti.py`, QTI import/export, `verifyBank`, the fill-in-blank rules | `references/qti.md` |
 | Announcements: md file, `make_announcement.py`, draft, the user's look, publish | `references/announcements.md` |
-| Gradebook columns, categories, grades, hidden columns, **feedback with a file attached** (a marked paper back to each student), **correcting grades already posted**, exporting student activity; calendar limits | `references/gradebook-and-calendar.md` |
+| Gradebook columns, categories, grades, hidden columns, **feedback with a file attached** (a marked paper back to each student), **correcting grades already posted**, exporting student activity, **pulling a test's results with readable essay and code answers**; calendar limits | `references/gradebook-and-calendar.md` |
 | Release conditions: show on a date, open after a score; scripting the form | `references/release-rules.md` |
 | Badges (Achievements): the token route, the runbook, the form | `references/badges.md` |
 | Anything only the interface can do: clicking, typing, selects, dialogs, file pickers | `references/driving-the-interface.md` |
