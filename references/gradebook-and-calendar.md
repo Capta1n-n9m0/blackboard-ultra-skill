@@ -164,6 +164,18 @@ More (NLP, 2026-10-02):
   `totalNumOfTo/Cc/Bcc`, `postDate`, `body.rawText`. Sending was done in
   the interface; no POST was tried.
 
+More (2026-11-13, five one-recipient messages):
+- **The bridge's own tab works** after `browser_focus_tab`: the page reads
+  as visible and the compose panel renders, with no Win32 window juggling.
+- The body is a **Quill editor** (`#message-reply.ql-editor`), not
+  TinyMCE. Trusted typing works: a single newline starts a new `<p>`, a
+  blank line becomes `<p><br></p>`. The stored body shows each blank line
+  as a bare `<br>` between paragraphs; it still displays as a blank line.
+- **The new conversation id is in the URL** right after *Send*: the tab
+  moves to `/messages/edit/{conversationId}`.
+- One message per student keeps recipients from seeing each other; a
+  surname search can list several students, so pick by exact username.
+
 ## Overall Feedback on a manual column, with a file attached (2026-09-22)
 
 A marked paper can be given back **inside the gradebook**: the "Add Feedback"
@@ -311,6 +323,31 @@ lines. Checked against the source the students ran: 37 programs line for
 line. Its CLI writes one Markdown file per student with every answer:
 `python -I essay_text.py <export.json> <out dir>`.
 
+## Grading a test per question, with feedback, unposted (2026-12-04)
+
+The route Ultra's grading panel uses (its `updateGradedQuestionAttempt`):
+`PATCH I/gradebook/attempts/{attemptId}/assessment/answers/{questionAttemptId}/grades`
+with `{manualPoints, manualFeedback:{rawText:'<p>…</p>'}}` -> 200, empty
+body. The `questionAttemptId` is the `id` of the result on the answers
+route (match the drawn question by its title, never by question id). Read
+it back with `GET` on the same path, or all at once with
+`GET I/gradebook/attempts/{attemptId}/assessment/answers/grades`:
+`points`, `autoPoints`, `manualPoints`, `manualFeedback.rawText` (stored
+byte-identical). Sending only `{manualFeedback}` on an auto-graded question
+keeps its auto score; `manualPoints` there is an override of that question.
+The attempt-level feedback (the panel's **Attempt Feedback**, not its
+**Overall Feedback** box, which is the grade record's) is
+`PATCH I/gradebook/attempts/{attemptId}?columnId={col}` with
+`{feedbackToUser:{rawText}}` only; the score is left alone.
+
+With the column's `autoPostGrades:false`, once every question has a score
+Blackboard itself sets the attempt `score` (sum), `readyToPost:true`, keeps
+it `NEEDS_GRADING`, and the grade record reads `hasGradeBeenPosted:false`,
+`effectiveScore` = the sum, no override. The test's page reads "0 to grade,
+N to post". No `readyToPost` PATCH was sent. Rich text: `<code>` in
+feedback is stored, but the grading panel shows it as plain text.
+Worked on a whole class's quiz (10 questions each), all read back equal.
+
 ## Student Preview
 
 The real test for anything students see. Enter Student Preview from the
@@ -424,3 +461,40 @@ record's `instructorFeedback.rawText`). Worked recipe, per student:
 
 NLP's script: `scripts/bb-push/update_feedback_page.js` (`check` / `update`
 / `verify`, argument `expect`).
+
+## Online assignment graded on its attempts, 2026-11-09 (a whole class, worked)
+
+- **Check `autoPostGrades` on assignment columns too:** a file-upload
+  assignment made earlier read `autoPostGrades:true` while visible. Turned
+  off with `PATCH I/gradebook/columns/{col} {autoPostGrades:false}` (only
+  that field and `dateModified` changed) before any grade was written.
+- Recipe per student: `PATCH I/gradebook/attempts/{lastAttemptId}?columnId={col}`
+  `{score}`, re-read the record (`hasGradeBeenPosted:false`), `PATCH
+  {readyToPost:true}`, then `bb.gradeFeedback(col, uid, {paras, file})` with
+  **no score** (overall feedback + PDF on the grade record, no override).
+  Result: "0 to grade, N to post", `isOverride:false`, attempt
+  `NEEDS_GRADING`, attempt `feedbackToUser` empty.
+- **Scores keep 5 decimal places:** 594/7 read back as `84.85714`. Compare
+  stored scores with a tolerance, and do not promise students more places.
+- **A never-graded attempt reads `score:0`** with `grade:''` and an empty
+  `displayGrade`: test `grade`, `displayGrade` or the record's
+  `effectiveScore` to decide whether a grade exists, never `score`.
+- The assignment's grading page is
+  `/ultra/courses/{C}/assessment/Test/{contentId}?courseId={C}&gradeitemView=students`
+  (also for an assignment); `/grades/assessment/{id}/overview` is "We can't
+  find that page". The list draws only its first rows, so a DOM read is not
+  a full check; the summary counts are.
+- In a background tab a long in-page wait (`setTimeout` polling ~50 s) hit
+  the bridge's debugger timeout (timers throttled in hidden tabs); the loop
+  itself finished. Start the loop, return at once, and poll `window`
+  progress with short evaluates.
+
+**Re-push after a curve, 2026-11-21 (one quiz, worked).**
+On a visible, posted manual column, `bb.gradeFeedback(col, uid, {score,
+paras, file})` again: score PATCH + new feedback + new PDF, every student
+`step:'done'`; status, `isOverride` and `IS_POSTED` unchanged; every href
+rewritten to `gradeDetail/{gradeId}/Name%281%29.pdf` and stored
+(`opaqueredirect`); the old file stays reachable by its old URL but is no
+longer linked. Export the records first. In the recipe's **background**
+tab each student took about 17 s (hidden-tab throttling), not 1.6 s:
+budget accordingly (minutes for a class), or focus the tab.

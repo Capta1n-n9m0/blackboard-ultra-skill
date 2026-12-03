@@ -353,6 +353,45 @@ Preview.
   0 points into 1 (`p || 1`); a block PATCHed to `pointsPerQuestion:0`
   takes it (202) and the column re-totals.
 
+### Respondus LockDown Browser on a test (2026-11-25)
+
+LockDown is a proctoring service (with its own service id on the
+instance, `<svc>` below), not an LTI tool, and no API turns it on: it is
+set in Respondus's own dashboard.
+
+- **Route:** test page → *Settings* → *Assessment security* → **LockDown
+  Browser Dashboard**. Ultra shows it in a panel whose frames are
+  cross-origin (a Respondus `respondus2.com` host), so neither snapshot nor
+  evaluate reaches it. Instead navigate an own tab straight to
+  `https://<host>/webapps/assessment/controller/proctoring/launchProctoringSettings?proctoring_svc_id=<svc>&course_id=<C>&content_id=<contentId>`:
+  it redirects top-level to the Respondus dashboard, which is then
+  same-origin with its frames. The list lives in the iframe
+  `dashboard_async_task.do`: each test is `tr#ex_<key>` with the title in a
+  `td`; `td.popup a` (the chevron) opens `#popup`, whose *Settings* link
+  loads the settings form into one of that iframe's ~190 nested frames
+  (`examsettings.do`; find the frame whose document has
+  `#ldbEnabledTrue_<key>`). Plain `click()`s work throughout.
+- **Form ids:** `ldbEnabledTrue_<key>` / `ldbEnabledFalse_<key>`;
+  `#ldbAdvancedSettingsToggle`; `ldbRequiredForFeedback_<key>`,
+  `#lockIntoLDB`, `#allowExternalDomains`, `#enableCalc` with
+  `#basicCalc` / `#scientificCalc`, `#enablePrint`; buttons *Save + Close*,
+  *Cancel*. **Choosing Require ticks "Require LockDown Browser to view
+  post-exam feedback and results" by itself**: untick it unless wanted.
+  No exam-password field appeared on this instance.
+- **Read-back:** the row then reads "Required"; the content item reads
+  `deploymentSettings.isSecureBrowserRequiredToTake:true` (+ `…ToReview`),
+  `proctoringServiceHandle:'rs-lockdown'`, `proctoringServiceVendor:
+  'Respondus'`, `proctoringDownloadUrl`; public
+  `contentHandler.proctoring.secureBrowserRequiredToTake:true`. Nothing
+  else in `deploymentSettings` changed, and `isPasswordRequired` stayed
+  false. The outline shows "Proctored".
+- **Student Preview in Chrome cannot take it:** *Start attempt* opens
+  "Secure Assessment: You need LockDown Browser to open this assessment"
+  and no attempt is created. So a release rule that depends on an attempt
+  at a LockDown test cannot be exercised in preview.
+- Respondus **Monitor** (webcam) needs a licensed seat; the instructor
+  had none (2026-11-25).
+
 ### A manually graded question hides every result (PP1, 2026-10-18)
 
 A test with one essay in it, **even at 0 points**, is "Not graded" after

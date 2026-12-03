@@ -42,7 +42,12 @@ $bridgeRoot = Join-Path $env:USERPROFILE 'Projects/chrome-agent-bridge'
 npm --prefix $bridgeRoot run recipe -- recipes/blackboard/boot-bb.ts <courseId> --keep-open
 ```
 
-In Bash, use `~/Projects/chrome-agent-bridge` as the prefix instead.
+In Bash, use `~/Projects/chrome-agent-bridge` as the prefix instead. (The
+checkout had an older folder name until it was renamed; verified on
+2026-11-13 that only the new folder exists and the recipe runs there.
+**Not on every machine:** on 2026-11-21 one machine still had only the old
+folder name (npm: ENOENT package.json for the new name), and the recipe
+ran from there. Use whichever folder exists.)
 The recipe opens an owned background course tab, verifies the origin and
 course, loads the maintained `bb.js`, checks its VERSION and prints a handle.
 On exit it releases the lease but leaves the tab open with `--keep-open`.
@@ -56,6 +61,9 @@ localBlob`, `uploadFromLocal`, QTI helpers that fetch local paths, and
 `bb.saveLocal` still depend on that server. Start it from the course root
 only when using those helpers, and follow the Local Network Access notes
 in `SKILL.md`. Do not assume recipe boot made local files available.
+If 8765 is taken (VS Code has held it), use another port and `BB_LOCAL`
+as `SKILL.md` describes; changing `BB_LOCAL` needs `delete window.bb` and a
+fresh load of bb.js, since the helper reads it only once.
 
 An SDK script may instead read bb.js from disk and pass its source through
 `evaluate`; the bridge recipe is the maintained example. Local scripts and

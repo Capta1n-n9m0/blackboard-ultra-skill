@@ -203,6 +203,19 @@ into `[id$=-search-box]`, trusted click on the menuitem, then `focus()` +
   it and dispatch `keydown` ArrowDown; the snapshot then lists `option`s
   (*4 points or higher* …) for a trusted click. Two replays done this way.
 
+## Date AND "Attempt submitted" in one rule (2026-11-25)
+
+To open a test on a date only for students who have submitted another
+test (whatever their score): open the existing rule, keep Date/Time, tick
+*Activity*, pick the item, and choose the Requirement **Attempt
+submitted** (the list is *Opened*, *Attempt submitted*, *Custom range*,
+*N points or higher*). Criteria in one rule are AND'ed; separate rules
+are OR'd. It reads back as a second criterion
+`{type:'Grade_Completed', gradeColumnId, negate:false}` beside the
+`Date_Range`, rule and date criterion ids unchanged. Not yet observed with
+a real submission (the gating test required LockDown, which Student
+Preview cannot take: `assessments.md`).
+
 ## Put the rule on the container (2026-09-20)
 
 **Children inherit a parent's rules**, and the panel shows them under

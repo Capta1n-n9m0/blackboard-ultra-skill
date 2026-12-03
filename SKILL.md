@@ -46,7 +46,8 @@ show the old local-server boot or evaluate workarounds; follow this route.
 
    In PowerShell resolve the prefix with `Join-Path $env:USERPROFILE
    'Projects/chrome-agent-bridge'`; Bash's tilde spelling is specific to
-   Claude's Bash permission rules. The recipe opens its own background tab,
+   Claude's Bash permission rules. (The checkout was renamed from an older
+   folder name by 2026-11-13.) The recipe opens its own background tab,
    verifies the origin/course, loads this skill's bb.js and checks VERSION.
    A login redirect is a refusal: ask the user to log in, never type credentials.
 3. After the recipe exits, claim its printed `T<n>` with
@@ -73,6 +74,17 @@ resolve the script under `$env:USERPROFILE`; if using `Start-Process`, use
 `-WindowStyle Hidden`. In Claude's Bash keep the spelling above for its
 permission rules. `/_skill/` serves this skill's scripts, while normal paths
 are relative to the course repository.
+
+**Port 8765 busy.** VS Code (a `Code.exe` utility process, likely a port
+forward) has held 8765: `serve_local.py` then fails with WinError 10013 and
+`bb.localJson` with "Failed to fetch" / `net::ERR_FAILED`. Find the owner
+(`Get-NetTCPConnection -LocalPort 8765`), and if it is not your own server,
+run on another port (`serve_local.py 8766 .`) and point the helper at it
+with `window.BB_LOCAL='http://127.0.0.1:8766'`. bb.js reads `BB_LOCAL` only
+while it loads, and a second load returns early when `window.bb` exists, so
+on a tab that already has the helper run `delete window.bb` first, then load
+bb.js again (the XSRF hook stays installed). Stop the extra server after.
+(2026-11-09.)
 
 Chrome can ask whether ada.blackboard.com may access other apps/services
 on this device (Local Network Access). The user grants that site permission;
