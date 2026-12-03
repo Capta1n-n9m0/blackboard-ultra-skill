@@ -56,7 +56,7 @@ Notes:
 - The accepted markup is BbML (`api-objects.md`): no `h1`-`h3`, `b`, `i`,
   `hr`, `blockquote`, `a target`.
 
-## Pictures in an announcement (2026-11-04, NLP announcement 11)
+## Pictures in an announcement (2026-11-04)
 
 `<img>` is valid BbML (`api-objects.md`), and an announcement body keeps
 it. Four plots went into one announcement and all four loaded after the
@@ -88,7 +88,7 @@ Keep the pictures themselves free of names when the text is (a scatter of
 a small class is fine, labelled dots are not). Student Preview was not
 used for the images here; the live read-back and the `Image()` load were.
 
-## Scheduling an announcement (2026-09-24, CSCI 1101 announcement 14)
+## Scheduling an announcement (2026-09-24)
 
 The public API takes a future start. On the draft, `PATCH P/announcements/{id}
 {title, body, draft:true, availability:{duration:{type:'Restricted', start:'2026-09-29T13:15:00.000Z', end:null}}}`

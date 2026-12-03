@@ -100,7 +100,7 @@ To run a long repo script without pasting it, keep the file as one
 function expression and load it from disk (needs `serve_local.py`):
 `async (a) => { const f = (0, eval)(await bb.localText('scripts/x.js')); return await f(a); }`
 with the script's input in `args`. The code that runs is then exactly the
-file in the repo (NLP midterm correction, 2026-11-05).
+file in the repo (a midterm correction, 2026-11-05).
 
 Do not paste data or local paths into JavaScript strings by shell quoting.
 For a large export use `browser_evaluate` with an absolute `saveTo` path

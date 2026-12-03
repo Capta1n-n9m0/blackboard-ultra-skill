@@ -64,7 +64,7 @@ What saving does:
   `isAvailable:true` with the rule: the form makes it
   visible-with-conditions on Save.
 - **The Show/Hide choice ("When will content appear?") is back, and was
-  probably never gone** (CSCI 1101, 2026-09-20). The panel's left column
+  probably never gone** (2026-09-20). The panel's left column
   carries *When will content appear?* with **Show** ("Shown to all course
   members, but cannot be opened until conditions are met") and **Hide**
   ("Hidden until conditions are met"), **Show** selected by default. On
@@ -79,14 +79,14 @@ What saving does:
 - Read the rule back with the GET above and record rule and criterion ids
   in `blackboard/STATE.md`.
 
-## Scripting the form (2026-09-15, seven rules on CSCI 1101, four on NLP)
+## Scripting the form (2026-09-15, seven rules on one course, four on another)
 
 - Plain `click()` from `browser_evaluate` works on the header visibility
   button, the *Release conditions* menu item, and the
   `date-time-section-checkbox-*`, `…accessFrom.checkbox` and
   `activity-criteria-checkbox-*` boxes.
 - The Item box is a read-only MUI combobox missing from the snapshot: open
-  it with a synthetic `keydown` ArrowDown (on the NLP run `mousedown`
+  it with a synthetic `keydown` ArrowDown (on one run `mousedown`
   opened the MUI comboboxes), set its `…-search-box` input with the native
   value setter plus an `input` event, then click the `menuitem` from a
   fresh snapshot with `trusted:true`.
@@ -101,7 +101,7 @@ What saving does:
   `location.search` carries the new `contentId` before touching the
   fields: the old panel lingers.
 
-## The empty panel, and reaching a link item (2026-09-18, NLP sessions 5-6, ten rules)
+## The empty panel, and reaching a link item (2026-09-18, ten rules)
 
 - **The panel often opens empty**: URL `…/conditionalRelease?…contentId=…`,
   a Close button, no checkboxes. It happened when the menu item was chosen
@@ -119,7 +119,7 @@ What saving does:
   `/ultra/courses/C/link/{id}` (reached with *Next* from the item before
   it), but that page only shows the row's combobox and was no easier;
   the outline route above is the one that worked.
-- **The outline loads lazily** (NLP, 2026-09-24): rows below the fold, and
+- **The outline loads lazily** (2026-09-24): rows below the fold, and
   their *Content visibility* comboboxes, are not in the DOM until the
   outline's own scroller is scrolled (`scrollTop += 600` on every element
   with `overflow-y: auto` a few times). Find the row's combobox by walking
@@ -132,7 +132,7 @@ What saving does:
 - `browser_navigate` to an Ultra page often reports a 30 s timeout while
   the page did load; check `location.href` before retrying.
 
-## Tests in a long folder: use the test's own page (2026-09-24, CSCI 1101 week 4, eleven rules)
+## Tests in a long folder: use the test's own page (2026-09-24, eleven rules)
 
 - On the outline a folder lists its rows lazily: `Practice Tests` with 30
   items showed the combobox of the first ten only. For a test, go to
@@ -158,7 +158,7 @@ What saving does:
   `mousedown` on the *Select a requirement* combobox, snapshot, trusted
   click on *4 points or higher*, trusted Save.
 
-**Closing the panel without a snapshot (CSCI 1101 week 6, 2026-10-02,
+**Closing the panel without a snapshot (2026-10-02,
 sixteen rules).** After Save, a plain `click()` from `browser_evaluate` on
 the panel's last close button closed it every time (test pages and the
 outline alike; the URL drops `/conditionalRelease`). Its `innerText` is
@@ -167,7 +167,7 @@ sometimes `Close` and sometimes `×`, so match on either, or on
 items inside an expanded module worked for three files in a row without
 reloading, with ~4 s idle before each row's combobox `mousedown`.
 
-## File items through their own page (CSCI 1101 week 7, 2026-10-17, fourteen rules)
+## File items through their own page (2026-10-17, fourteen rules)
 
 For a **file item** (in a module or a folder) the item's own page worked
 four times out of four, no outline scrolling needed:
@@ -188,7 +188,7 @@ into `[id$=-search-box]`, trusted click on the menuitem, then `focus()` +
 `keydown` ArrowDown on the *Select a requirement* input, trusted click on
 *4 points or higher*, trusted Save: two of two.
 
-## Moving an existing date rule, and the Requirement select (NLP, 2026-10-16)
+## Moving an existing date rule, and the Requirement select (2026-10-16)
 
 - **Editing a rule's date keeps its ids.** On a test that already had a
   rule, the header button reads *Release conditions*; its menu's *Release
@@ -226,7 +226,7 @@ redundant and leaves stale dates behind when the module's date moves.
 A child that must open **later** than its parent keeps its own rule and
 gets both (parent's date AND its own).
 
-This is how CSCI 1101's week 3 is built: the module `Week 3` carries
+This is how one course's week 3 is built: the module `Week 3` carries
 Tue 22 Sep, class 5's four items are `available:'Yes'` with no rule, and
 class 6's four carry Fri 25 Sep. Items in a *different*, already-open
 folder (the course's `Practice Tests`) cannot inherit anything and still
@@ -236,7 +236,7 @@ Watch the fallback: removing a child's rule makes it **Hidden**, so set
 `availability.available:'Yes'` afterwards or the parent's rule will open a
 module whose children are still hidden.
 
-## The panel does not open while Chrome is hidden (CSCI 1101 week 8, 2026-10-18)
+## The panel does not open while Chrome is hidden (2026-10-18)
 
 Two test rules went through as usual, then on the third test the trusted
 click on *Release conditions* did nothing three times: the menu stayed
@@ -250,7 +250,7 @@ and the next trusted click opened the panel at once. Check
 `document.visibilityState` first when a trusted click in the interface
 seems to do nothing.
 
-## Specific members, and opening a locked test to the preview user (PP1, 2026-10-18)
+## Specific members, and opening a locked test to the preview user (2026-10-18)
 
 The Rule panel now starts with **Select members**: *All members* (default)
 or *Specific members or groups*, with an *Individual members* combobox

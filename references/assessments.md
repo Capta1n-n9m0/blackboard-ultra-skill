@@ -39,7 +39,7 @@ column). `deployedAssessmentType` accepts only `test` and `survey`;
 opens the new item at
 `/ultra/courses/C/assessment/Test/{contentId}?gradeitemView=details`.
 
-**A Form is not anonymous (probed 2026-09-20, CSCI 1101).** A Form made
+**A Form is not anonymous (probed 2026-09-20).** A Form made
 with the payload above (`POST I/contents` answered 201; the inner key is
 `survey`, the ids sit at `contentDetail[...].survey.assessment.id` and
 `.gradingColumn.id`) has no anonymity field in `deploymentSettings`, its
@@ -115,18 +115,18 @@ grade is posted), `add` (after due date), `aag` (after all grades posted),
 per-attempt instructor text), *Question Scores* = `SCORE`, *Correct
 Answers* = `CORRECT_ANSWERS`.
 
-**`aiag` is not immediate with multiple attempts (CSCI 1101,
+**`aiag` is not immediate with multiple attempts (one course,
 2026-09-15).** With *All attempts* + *Highest grade* Ultra can post the
 individual grade only after the **last** attempt, so score and correct
 answers in `aiag` stayed hidden on attempts 1 and 2; students reported
 seeing neither their mistakes nor the correct answers. Student Preview had
 shown "Available now" on a first attempt. `bb.releaseResultsOnSubmit(contentId)`
 folds every other bucket into `as` and reads the item back, and
-`bb.assessment` creates tests that way. On the NLP course the same `aiag`
+`bb.assessment` creates tests that way. On another course the same `aiag`
 setting did **not** bite (checked in Student Preview 2026-09-16: every
 column `autoPostGrades:true`, all questions auto-graded, so each attempt's
 grade is posted on submit) and was left alone. A test with a manually
-graded question would behave like CSCI 1101's. For new tests: all in `as`.
+graded question would behave like the first course's. For new tests: all in `as`.
 
 ### A hidden gradebook column hides the student's whole results page
 
@@ -251,7 +251,7 @@ capture them from the interface when needed. `pageBreak` and `hotspot` not
 tried. A test with API-made questions renders and re-totals correctly in
 the interface.
 
-## A timed, one-way, access-coded quiz (NLP Quiz 1, 2026-09-23)
+## A timed, one-way, access-coded quiz (2026-09-23)
 
 Everything below was set on a live test, read back, and taken in Student
 Preview.
@@ -265,19 +265,19 @@ Preview.
   *Refresh Code*, then the panel's **Save**; the sub-panel's own Save sends
   nothing): it stored `password:'111111'` and that code worked. Read the
   code back from `password`.
-  **The switch generates a code by itself** (NLP Quiz 2, 2026-09-24): turning
+  **The switch generates a code by itself** (2026-09-24): turning
   *Access code required* on showed a masked six-digit code at once; the
   sub-panel's Save, then the main panel's Save, stored it
   (`password:'222222'`, read back). No *Refresh Code* click was needed.
   The switch is `#access-code-switch`, missing from the snapshot; a plain
   `click()` on it works.
-  **NLP Quiz 3, 2026-10-02:** after that `click()` the panel showed only an
+  **2026-10-02:** after that `click()` the panel showed only an
   *Add access code* link; a trusted click on it opened the sub-panel with
   the switch already on and a masked code, then trusted *Refresh Code*,
   the sub-panel's Save and the main panel's Save stored it
   (a six-digit `password`, `isPasswordRequired:true`, read back). Saving the
   main panel closed it by itself; no Close click was needed.
-  **NLP Quiz 3, 2026-10-16 (code already on):** the details page's
+  **2026-10-16 (code already on):** the details page's
   *Access code required* link (trusted click) opens the sub-panel directly
   (`…/assessmentSettings?…&subpanelId=accessCode`); trusted *Refresh Code*,
   the sub-panel's Save, then the main panel's Save (which then shows)
@@ -312,12 +312,12 @@ Preview.
   feedback cannot be provided..."). Students see "This assessment contains
   questions that allow partial and negative credit" at the start.
 - **A pool block does not say which bank it draws from on read-back**
-  (NLP, 2026-09-29): `GET I/assessments/{A}/questions/{blockId}` returns
+  (2026-09-29): `GET I/assessments/{A}/questions/{blockId}` returns
   `questionType, pointsPerQuestion, numOfQuestionsToChoose,
   numOfAvailableQuestions` and tags, no `questionSelectionDetails`. Check
   the draw and the total on the test's page ("Questions 1-6, pool") or by
   taking it in Student Preview; the bank id is only what you sent.
-  **But the block's questions can be listed** (PP1, 2026-10-04):
+  **But the block's questions can be listed** (2026-10-04):
   `GET I/assessments/{A}/questions/{blockId}/questions` returns the
   questions the pool draws from, under **the bank's own question ids**
   (not copies). An in-place edit of a bank question (`bb.editQuestion` on
@@ -328,7 +328,7 @@ Preview.
   building (`pl.numOfAvailableQuestions = M`); the interface then reads
   "10 of 30 questions in this pool".
 
-- **Pointing a pool at a new bank** (NLP midterm practice, 2026-10-17, a
+- **Pointing a pool at a new bank** (a practice midterm, 2026-10-17, a
   test with no attempts): there is no field for it (the block does not
   even read back its bank), so add a second block with
   `bb.question(A, bb.pool([newBank], n, 1, A), col)`, then
@@ -343,7 +343,7 @@ Preview.
   tests made by `bb.copyQuestions` hold copies and never match, so a bank
   behind only those can go. `DELETE I/assessments/{bank}` → 200, then 404.
 
-- **One bank, two pools by title** (PP1 practice midterm, 2026-10-18): the
+- **One bank, two pools by title** (a practice midterm, 2026-10-18): the
   pool's `searchCriteria.q` is a text filter that sticks.
   `bb.pool([bank], 1, 0, A, 'P5a')` (the fifth argument, since bb.js
   2026-10-18) made a block whose `.../questions/{block}/questions` listed
@@ -392,7 +392,7 @@ set in Respondus's own dashboard.
 - Respondus **Monitor** (webcam) needs a licensed seat; the instructor
   had none (2026-11-25).
 
-### A manually graded question hides every result (PP1, 2026-10-18)
+### A manually graded question hides every result (2026-10-18)
 
 A test with one essay in it, **even at 0 points**, is "Not graded" after
 every attempt until someone grades it: Student Preview showed *Not
@@ -446,7 +446,7 @@ expectPath)` on the test.
 - **Adding a question is refused**: `403 Question could not be created
   with existing attempt(s)`. So "copy the new questions in, delete the old
   ones" cannot work once any student has started. Confirmed again on
-  2026-09-29 (NLP Practice 2, 20 attempts): growing a fixed-question
+  2026-09-29 (a practice test, 20 attempts): growing a fixed-question
   practice test in place is impossible once it has attempts. The bank
   behind it grows fine (POST the new questions into the bank, no
   `columnId`); the test needs a new test, or a test built from the start
@@ -457,8 +457,8 @@ expectPath)` on the test.
 - A fill-in-blank that lost a blank takes `{questionText, answers}` with
   the answers reduced to `{ident, answerValues:[{evaluationType, value,
   caseSensitive}]}`: `202`, scores unchanged then and 12 s later.
-- **A pool's draw can be changed in place**, attempts or not (PP1
-  replays 1-10, 2026-10-01, three with attempts):
+- **A pool's draw can be changed in place**, attempts or not (ten
+  replay tests, 2026-10-01, three with attempts):
   `PATCH I/assessments/{A}/questions/{pool}?columnId={col}` with
   `{questionType:'questionBlock', pointsPerQuestion:1,
   numOfQuestionsToChoose:10, numOfAvailableQuestions:10}` → 200. The
@@ -468,7 +468,7 @@ expectPath)` on the test.
   `bb.editQuestion` (correct and incorrect feedback): read back equal.
   The save strips Blackboard's `<!-- bbMLEditorVersion -->` comment from
   the question text; students see no difference.
-- **Feedback on a multiple-choice question** (2026-10-04, PP1, 28
+- **Feedback on a multiple-choice question** (2026-10-04, 28
   questions): sent back as read, the PATCH answers `400 Answer-level
   feedback cannot be provided when optionFeedback is not enabled`, because
   every answer carries an empty `answerFeedback`. Drop it (answer `id`s

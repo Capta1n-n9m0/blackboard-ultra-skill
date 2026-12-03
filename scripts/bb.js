@@ -485,7 +485,7 @@
     // POST /learn/api/v1/foundationsToken (XSRF header, body {}) mints a fresh
     // one. The course id in the path is GET I -> foundationsId (NOT the
     // course uuid, which is a different, dashless id).
-    // Verified 2026-09-12 on CSCI 1101: list, count, POST (201, draft), PATCH (200).
+    // Verified 2026-09-12: list, count, POST (201, draft), PATCH (200).
     // Publishing is irreversible (a published badge cannot be edited), so
     // bb.badge.publish is a separate, explicit call (verified 2026-09-12; references/badges.md).
     badge: {

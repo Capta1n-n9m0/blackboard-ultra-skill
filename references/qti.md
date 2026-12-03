@@ -58,7 +58,7 @@ An open question. No options.
   the options True and False; `essay` no options; `fib` blanks in square
   brackets, alternatives split by `|`. The title is kept on import and
   shown in the interface's question list, so it is worth writing well.
-- **No list markup (PP1, 2026-10-18).** Consecutive text lines join into
+- **No list markup (2026-10-18).** Consecutive text lines join into
   one `<p>`, so a numbered list written one item per line (`1. ...`,
   `2. ...`) shows as one run-on paragraph. Put a blank line between the
   items: each becomes its own `<p>`, one line per item for the student.
@@ -81,7 +81,7 @@ An open question. No options.
   `modalFeedback` blocks as the other types, with no `responseProcessing`
   (like `fib`). Blackboard's export sample had no essay with feedback, so
   this shape is not copied from an export. **Verified on import
-  (PP1, 2026-10-18)**: all 12 essays of a bank came in as `essay`,
+  (2026-10-18)**: all 12 essays of a bank came in as `essay`,
   `isAutoGraded:false`, with the feedback in both
   `correctResponseFeedback` and `incorrectResponseFeedback`, `<pre>` lines
   and their `&nbsp;` indentation intact. But students never see it on an
@@ -95,9 +95,9 @@ An open question. No options.
   `<code>`, `**x**` becomes `<strong>` (since 2026-10-01; before that the
   asterisks reached students raw). Code spans are set aside first, so
   `` `int **p` `` keeps its asterisks; bold may contain code. Banks built
-  before the fix still show `**` on Blackboard (PP1 KC01-10, practice
-  01-26; left as they are, on the user's word).
-- **Points are not honoured on import, for any type** (PP1, 2026-10-18):
+  before the fix still show `**` on Blackboard (ten knowledge
+  checks and 26 practice tests; left as they were).
+- **Points are not honoured on import, for any type** (2026-10-18):
   `mc` at 3 and 6 points and `essay` at 0 all came in at 1 point, as `fib`
   always did. `verifyBank` then flags every question's points and nothing
   else. Harmless when the test draws through a pool (the pool's
@@ -113,7 +113,7 @@ An open question. No options.
 
 Findings from one export, 2026-09-07: the user exported a question bank
 from a course they can edit (`examples\ExportFile_sandbox_2026_20260907102334.zip`
-in the NLP repo; `examples\` is git-ignored there, so the file lives on disk
+in one course repo; `examples\` is git-ignored there, so the file lives on disk
 and the Drive mirror only). Question banks → the bank's menu → Export.
 
 ## What Blackboard writes
@@ -171,14 +171,14 @@ points, option count and correct positions, and for a fib the visible
 text with its `[BLANK-n]` markers and the spellings per blank.
 `bb.verifyBank(bankId, 'blackboard/practice/01-terminal.expect.json')`
 compares the imported bank with it and lists every difference. Both came
-from the NLP course on 2026-09-15, where the check ran clean on twelve
-banks (and failed, as it should, against the wrong file); on CSCI 1101 it
+from one course on 2026-09-15, where the check ran clean on twelve
+banks (and failed, as it should, against the wrong file); on another course it
 ran clean the same day on the eight re-imported practice banks and on
 Practice tests 1–8 after their repair (see "The `fib` shape" below).
 
 ## What the import actually did (2026-09-08)
 
-`kc\01-what-is-nlp.qti.zip` was imported at Question banks → Import from
+`kc\01-intro.qti.zip` was imported at Question banks → Import from
 QTI 2.1 package and every question read back through
 `GET I/assessments/{bank}/questions`. **The generator's multiple choice is
 correct as written; nothing in `make_qti.py` needed changing.**
@@ -186,7 +186,7 @@ correct as written; nothing in `make_qti.py` needed changing.**
 | Checked | Result |
 |---|---|
 | Package accepted | yes, no warnings |
-| Bank title | taken from the `assessmentTest` title, `·` and all: `KC01 bank · What is NLP` |
+| Bank title | taken from the `assessmentTest` title, `·` and all: `KC01 bank · Introduction` |
 | Question type | all ten `multipleanswer` with `singleCorrectAnswer:true`, `answerSelectionLimit:1` — Ultra's Multiple Choice |
 | Answers | four each, exactly one `correctAnswer:true`, and it is the right one (positions 1,3,2,4,4,2,3,4,4,3, i.e. the file's order is kept) |
 | Points | 1 each, `isAutoGraded:true`, `extraCredit:false` |
@@ -197,16 +197,16 @@ correct as written; nothing in `make_qti.py` needed changing.**
 
 **Not verified then: `tf`, `ma`, `fib`, `essay`.** `fib` was imported on
 2026-09-15, found broken, fixed and verified the same day (next section).
-`tf`, `ma` and `essay` are still unverified: the NLP repo's
+`tf`, `ma` and `essay` are still unverified: one course repo's
 `kc\import-test.md` was built but never imported. Import its zip before
 first using one of the three.
 
-## The `fib` shape — found on the NLP course 2026-09-15
+## The `fib` shape — found 2026-09-15
 
 fib was once called verified because one practice question "imported
 correctly" on 2026-09-12. That question has its one blank at the very end
 of the text, which is the one shape the fault leaves intact: **a gap-last
-question passing proves nothing about gaps in the middle.** On the NLP
+question passing proves nothing about gaps in the middle.** On one
 course the eight practice banks were read back after import and **the
 answers came through, the gap position did not**:
 
@@ -245,7 +245,7 @@ export's `<a href="">` wrapper imports as an empty anchor left beside the
 blank; bare text imports clean). `make_qti.py`'s `fib_item` now writes
 that: bare `[BLANK-n]` text, interactions after, no `responseProcessing`,
 like the export. Four probe shapes were imported and read back on the
-NLP instance: gap in mid-word, two gaps, a gap inside a `<pre>` line with
+First course: gap in mid-word, two gaps, a gap inside a `<pre>` line with
 two spellings, gap at the end — all in place.
 
 **A fill-in-blank text cannot contain a literal square bracket.** The
@@ -254,19 +254,19 @@ platform, not the generator: `bb.fib` with `[tT]he` in the text gets
 `<code>[tT]he</code>`. Blackboard reads every `[...]` as a blank,
 wherever it is. So the generator does the same, rejects an unmatched
 bracket or an empty answer, and prints every blank it found per fib
-question so a stray one is seen at build time. All seventeen CSCI 1101 files
+question so a stray one is seen at build time. All seventeen files of the second course
 built clean under the new rule on 2026-09-15 (no C question uses `[]`
 array syntax inside a fib; keep it that way, or reword).
 
 **Points on a fib are not honoured**: a `(fib, 2)` probe came in as 1
 point, `MAXSCORE` notwithstanding. Every drill here is 1 point.
 
-**What this meant on CSCI 1101, and the repair (2026-09-15).** 35 of
+**What this meant on the second course, and the repair (2026-09-15).** 35 of
 the 51 fib questions in its `practice\` have their gap before the end of the
 text, so the eight practice banks imported on 2026-09-12, and Practice
 tests 1–8 that copied their questions, held them with the gap missing.
 The banks were re-imported and verified and the old ones deleted. The
-tests could not be rebuilt the NLP way, because students had attempts:
+tests could not be rebuilt the first course's way, because students had attempts:
 
 - **A test with attempts refuses a new question**: `POST` answers `403
   Question could not be created with existing attempt(s)`.
@@ -279,7 +279,7 @@ tests could not be rebuilt the NLP way, because students had attempts:
   reduced to `{ident, answerValues:[{evaluationType, value,
   caseSensitive}]}`: `202`, scores unchanged then and 12 s later.
 
-Student activity was exported before any of it (CSCI 1101 `LOG.md` phase 24;
+Student activity was exported before any of it (recorded in that course's log;
 `gradebook-and-calendar.md` has the export recipe).
 `verifyBank` also works on a test's assessment id and is whitespace-blind
 in the fib text check, since Blackboard puts a space between `<pre>` lines.
@@ -308,7 +308,7 @@ await bb.post(bb.I + '/imports?fileLocation=' + encodeURIComponent(up.json.fileL
 (with `serve_local.py` running from the course repo's root) do the three steps
 and return the finished task; the bank's title is the package's
 `assessmentTest` title, so find its id with `bb.banks()` afterwards.
-Eight banks went in this way in under a minute on the NLP course. The
+Eight banks went in this way in under a minute on the first course. The
 earlier guesses (`action`, `contentExchangeAction`, `type` …) all
 answered `400 Invalid Content Exchange Action : null`; the field is
 `cxAction`. The file picker, which the browser bridge cannot drive, is
@@ -322,7 +322,7 @@ create Foundations archive" and the QTI files are still all there; the
 log file inside the exported zip shows the cause, a NullPointerException
 in the badge service (2026-09-15).
 
-## A `%xx` in a question title is URL-decoded (CSCI 1101, 2026-10-17)
+## A `%xx` in a question title is URL-decoded (2026-10-17)
 
 A question titled `L1 · Why %4d` (from the `## (mc) L1 · Why %4d` line)
 came out of the import as `L1 · Why M`: `%4d` is a valid percent-escape
@@ -339,12 +339,12 @@ until nothing is left to decode). What stuck was U+FF05 (fullwidth `％`):
 ## Still to verify
 
 fib is verified (above). The three types the courses do not use yet:
-import the NLP repo's `kc\import-test.qti.zip` (`bb.importQtiFromLocal`)
+import a course repo's `kc\import-test.qti.zip` (`bb.importQtiFromLocal`)
 and record:
 
 1. tf: imported as True/False or as Multiple Choice.
 2. ma: all-or-nothing or partial credit; points 2.
-3. essay: done 2026-10-18 (PP1 practice midterm): imports as `essay`,
+3. essay: done 2026-10-18 (a practice midterm): imports as `essay`,
    feedback arrives, points become 1; results stay hidden until graded.
 
 If one comes through wrong, the fix is one export away: make a question of

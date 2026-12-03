@@ -8,7 +8,7 @@
 // and answers[attemptId] = the internal answers route (the drawn question of every pool/block, with
 // givenAnswer / givenAnswers; essays as HTML in givenAnswer.rawText -> essay_text.py).
 // Personal data: save it only where the course keeps student results, never in a public place.
-// Verified on CSCI 1101 Quiz 6, 2026-12-02 (24 attempts, 2.5 MB, about 10 s).
+// Verified 2026-12-02 (24 attempts, 2.5 MB, about 10 s).
 async (a) => {
   const O = location.origin, C = a.course, col = a.column;
   const g = async (p) => {

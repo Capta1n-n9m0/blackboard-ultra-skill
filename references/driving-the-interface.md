@@ -57,7 +57,7 @@ second tab for this; the API tab keeps `bb`.
   30 s, and the next `browser_evaluate` times out and reports the debugger
   detached.
   **It can be dismissed from here, without the user** (found 2026-09-20 on
-  CSCI 1101, week 3's release rules). It is Chrome *Views* UI, not page
+  a week's release rules). It is Chrome *Views* UI, not page
   content, so CDP `Input` and page JS cannot reach it - but **Windows UI
   Automation can**. `scripts/dismiss_leave_dialog.ps1` finds the
   `Chrome_WidgetWin_1` window whose descendants contain the text
@@ -83,7 +83,7 @@ second tab for this; the API tab keeps `bb`.
 - **Editors with unsaved work block navigation** with Ultra's own "Close
   Without Saving?" dialog; dismiss it first.
 
-## Student Preview from a script (NLP, 2026-10-16)
+## Student Preview from a script (2026-10-16)
 
 The outline's *Student Preview* button (plain `click()`) raises a *Start
 Student Preview* dialog; *Start Preview* needs a trusted click. In preview
@@ -95,7 +95,7 @@ Locked items read "Content isn't available". *Exit* (plain `click()`)
 then offers *Discard* / *Save*; a trusted *Discard* removed the preview
 user (the course roster showed no `preview` user name afterwards).
 
-**A hidden Chrome window breaks the trusted click (PP1, 2026-10-18).**
+**A hidden Chrome window breaks the trusted click (2026-10-18).**
 With Chrome minimized or behind other windows the tab reads
 `document.visibilityState === 'hidden'`: the snapshot then shows only the
 skip links (no *Start Preview* ref), `browser_screenshot` fails with "image
@@ -108,7 +108,7 @@ preview. Check `visibilityState` before any trusted click. Inside the
 preview frame the outline shows six weeks, then a *Load N more content
 items* button: `click()` it to see the rest.
 
-**Taking a test in the preview frame (PP1, 2026-10-18).** Everything by
+**Taking a test in the preview frame (2026-10-18).** Everything by
 plain `click()` inside `iframe.contentDocument`: the test's title link in
 the outline, *Start attempt* (an `a` wrapping `span.label-button-attempt`,
 not a button), *Start Timer* in the timed-test dialog, a radio

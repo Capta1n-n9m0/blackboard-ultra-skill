@@ -35,7 +35,7 @@ made with `autoPostGrades:true` (the right setting for auto-graded tests,
 so results open at submission) posts **every** grade the moment it is
 saved - also a score typed by hand into the grading page of a
 hand-graded assignment. The interface gives no sign: *Post Grades* stays
-greyed out and nothing says "posted". Happened on CSCI 4702's HW1: one
+greyed out and nothing says "posted". Happened on a homework column: one
 student's grade was visible at once, and Blackboard has no unpost.
 
 - Read it: `GET I/gradebook/columns/{col}` -> `autoPostGrades`,
@@ -56,9 +56,9 @@ student's grade was visible at once, and Blackboard has no unpost.
   student in its left-hand list fires an app XHR that the hook catches.
   On an assignment's own page (e.g. an offline Midterm Grade item) the
   same failure; clicking the page's "Grades" tab (`gradeitemView=students`)
-  fires the XHR without a reload (NLP, 2026-11-05).
+  fires the XHR without a reload (2026-11-05).
 
-**By API, a whole class at once (NLP HW1, 2026-10-02).** `PATCH I/gradebook/attempts/{attemptId}?columnId={col}`
+**By API, a whole class at once (a homework, 2026-10-02).** `PATCH I/gradebook/attempts/{attemptId}?columnId={col}`
 with `{score, feedbackToUser:{rawText:'<p>…</p>'}}` -> 200, empty body.
 With `autoPostGrades:false` the attempt stays `NEEDS_GRADING`, the grade
 record `hasGradeBeenPosted:false`, and the feedback reads back
@@ -67,7 +67,7 @@ on `GET I/gradebook/columns/{col}`, e.g. `LAST`; the record's
 `lastAttemptId`). One difference from the interface: an API-graded attempt
 has `readyToPost:false`, an interface-graded one `true`; a
 `PATCH {readyToPost:true}` matches them and still leaves them unposted.
-**This step is not optional (NLP HW2, 2026-10-12):** with `readyToPost:false`
+**This step is not optional (a homework, 2026-10-12):** with `readyToPost:false`
 the assignment's grading page counts every API-graded attempt as **"To
 grade"** and shows an empty grade cell ("/ 200"), although the score and
 feedback are stored and read back exact. The instructor sees nothing graded.
@@ -80,7 +80,7 @@ already posted.** A student whose earlier attempt was posted (grade record
 `hasGradeBeenPosted:true`) gets the new attempt posted the moment it is
 marked ready: status `COMPLETED`, visible to the student with its
 feedback, although the column has `autoPostGrades:false`. Happened to one
-student on NLP HW1 (her attempt 1 had been posted by the autopost trap
+student on that homework (whose attempt 1 had been posted by the autopost trap
 above). Before touching `readyToPost`, read `hasGradeBeenPosted` and skip
 the posted ones. Blackboard has no unpost.
 
@@ -93,7 +93,7 @@ attempt later does not remove an existing override; its score still wins.
 Check `displayGrade.isOverride` and `effectiveScore` on the internal grade
 record, not just the displayed numeric grade.
 
-Verified against the Ultra interface on CSCI 1101's released midterm:
+Verified against the Ultra interface on a released midterm:
 
 - Read/export the roster, column, all grade records and attempts first.
   Reuse existing attempts; do not create a duplicate. Preserve feedback,
@@ -142,7 +142,7 @@ dropdown entry closed the whole panel instead. There is no subject line.
 The recipient also gets it as an e-mail. The message API was not
 looked at.
 
-More (NLP, 2026-10-02):
+More (2026-10-02):
 - **The panel does not open while the tab is hidden.** With Chrome
   covered by other windows (`document.visibilityState === 'hidden'`,
   `browser_screenshot` fails with "image readback failed"), clicking *New
@@ -221,13 +221,13 @@ tab. The file store redirects to another host, so a stored file throws
 returns a readable **404** page. `browser_network_requests` shows which:
 302 -> 302 -> a signed `xythos` URL means the file is there.
 
-Done for 30 marked quiz papers on CSCI 1101, 2026-09-22 (upload + three
+Done for 30 marked quiz papers, 2026-09-22 (upload + three
 calls, about 1.4 s a student), and checked in Student Preview: grade a
 saved preview user, look at the row as the student, download the file, then
 exit and **Discard** the preview user.
 
 **A hidden column cannot be checked in Student Preview, and it still leaks
-(CSCI 1101 Quiz 2, 2026-10-04).** With the column hidden (`visible:false`,
+(a paper quiz, 2026-10-04).** With the column hidden (`visible:false`,
 `available:'No'`) and the preview user graded through `bb.gradeFeedback`,
 the preview student's Gradebook lists **no row** for the column, so the
 grade, the feedback and the PDF card cannot be seen there. But the header's
@@ -243,7 +243,7 @@ refused score PATCH, a missing record or a failed upload comes back as
 `{step:'score'|'record'|'upload', ...}`, and the last PATCH as
 `{step:'done', status, ok}`. A push loop that only `catch`es exceptions
 counts those as successes: test `r.step === 'done' && r.ok` for each
-student. On CSCI 1101 Quiz 3 (35 records, 29 with a PDF) the loop ran in
+student. On one quiz (35 records, 29 with a PDF) the loop ran in
 the page with progress on `window` and was polled, about 1.6 s a student;
 then the column was shown, and the preview (saved user graded, re-entered,
 *View* -> *Show more* -> file card -> *More options* -> *Download*) all read
@@ -291,7 +291,7 @@ folder and accepts nothing outside `blackboard/exports/`. Build the csv
 files from the saved json with Python afterwards. Then read one file back
 from disk before touching Blackboard.
 
-(First done 2026-09-15 on CSCI 1101 with an ad-hoc receiver; 32 attempts
+(First done 2026-09-15 with an ad-hoc receiver; 32 attempts
 from 10 students. `bb.saveLocal` replaced the receiver on 2026-09-17.)
 
 ## Pulling a test's results for grading (2026-12-02)
@@ -400,7 +400,7 @@ the API tab, then write. Links in the preview open for real, so a
   Baku is UTC+4 with no daylight saving: a 16:00 class is `12:00:00Z`.
 - Delete: `DELETE /learn/api/public/v1/calendars/items/Course/{id}`.
 
-## Downloading students' submitted files (NLP, 2026-10-01)
+## Downloading students' submitted files (2026-10-01)
 
 - **Listing:** `GET I/gradebook/attempts/{attemptId}?columnId={col}&expand=studentSubmission`
   returns `studentSubmissionFiles[]`, and each entry has `id`,
@@ -413,7 +413,7 @@ the API tab, then write. Links in the preview open for real, so a
   `TypeError: Failed to fetch`.
 - **What works:** click an `<a href=".../attempts/{id}/files/{fileId}/download">`
   in the tab. Chrome saves the file into its download folder; read
-  `default_directory` in Chrome's `Preferences` (on the NLP machine that
+  `default_directory` in Chrome's `Preferences` (on one machine that
   is `D:\Downloads`, not `~/Downloads`). After the first file, Chrome asks
   "download multiple files": until the user clicks Allow, it holds the
   rest, and some are lost. Space the clicks about 5 s apart and keep a
@@ -421,14 +421,14 @@ the API tab, then write. Links in the preview open for real, so a
   then numbered `name (N).ext` in click order, starting from the first
   free N. Move the files out of the download folder once they arrive.
 
-## Offline midterm release, NLP 2026-11-04 (27 students, worked)
+## Offline midterm release, 2026-11-04 (27 students, worked)
 
 - `GET I/gradebook/columns/{col}/attempts?limit=500` returns `lookup` as `{userId: [attempt, ...]}`: flatten the arrays before grouping by user.
 - A fresh offline attempt graded with `{score, readyToPost:true}` on an `autoPostGrades:false` column reads `hasGradeBeenPosted:false`, `NEEDS_GRADING`, `isOverride:false`. Publish in this order: verify all, **post** each grade (`POST I/gradebook/columns/{col}/grades/{gradeId}/postReadyGrades` `{}` -> 200, read back `hasGradeBeenPosted:true`, same `effectiveScore`), then show the column. Showing alone does not post.
 - Feedback attachments (`/bbcswebdav/internal/.../gradeDetail/{id}/file.pdf`) redirect to a signed cross-origin store: in-page `fetch` throws `Failed to fetch`. Use `fetch(..., {redirect:'manual'})` (`opaqueredirect` = exists, 404 = missing) or `browser_download` and compare the SHA-256.
 - Bridge `browser_evaluate` with no `args`: use a bare statement list ending in `return ...`; a function or IIFE expression came back `undefined`.
 
-## Correcting released grades, NLP 2026-11-05 (16 of 27 students, worked)
+## Correcting released grades, 2026-11-05 (16 of 27 students, worked)
 
 A ruling changed 16 midterm marks after the offline column was posted and
 visible (one COMPLETED instructor attempt per student, `readyToPost:true`,
@@ -459,7 +459,7 @@ record's `instructorFeedback.rawText`). Worked recipe, per student:
   the redirect to the signed store, so the downloaded file's SHA-256 can be
   compared with the local stamped file (16 of 16 matched).
 
-NLP's script: `scripts/bb-push/update_feedback_page.js` (`check` / `update`
+A course repo's script: `scripts/bb-push/update_feedback_page.js` (`check` / `update`
 / `verify`, argument `expect`).
 
 ## Online assignment graded on its attempts, 2026-11-09 (a whole class, worked)

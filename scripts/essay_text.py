@@ -9,7 +9,7 @@ Why a parser: the Ultra editor stores a pasted program as one <pre> (or <p>) per
 with <br> or real newlines inside one <pre>, leading spaces as &nbsp; (pasting often halves the
 indentation: 4 spaces arrive as 2 &nbsp;), and a line starting "1." may become <ol><li>. Stripping
 tags without ending a line at </pre> glues a whole program onto one line (seen 2026-12-02).
-Verified on CSCI 1101 Quiz 6: 37 program answers reproduce the code-page source line for line.
+Verified on one quiz: 37 program answers reproduce the code-page source line for line.
 Standard library only.
 """
 import html

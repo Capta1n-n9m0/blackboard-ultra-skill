@@ -91,7 +91,7 @@ knowledge-check badges so they read as a set. Another image:
 
 ## The form, when it works
 
-On 2026-09-12 the badge editor rendered empty on CSCI 1101 (SPA route and
+On 2026-09-12 the badge editor rendered empty on one course (SPA route and
 full load alike, for a draft and for `/achievements/new`; the network log
 had no request to the badge service at all, only a New Relic `jserrors`
 post every 30 s), so on this instance the API is the route that works. A
@@ -100,7 +100,7 @@ already published badge did it too: opening it went to
 `/achievements/edit/{uuid}?tab=badgeSettings` and showed only a close
 "×"; Close did not leave the route, and "Add Course Badge" behind it did
 nothing. As filled by hand on
-the NLP course on 2026-09-08:
+another course on 2026-09-08:
 
 - **Name** is the editable page title, not a labelled field.
 - **Description**, required, max 500 characters.

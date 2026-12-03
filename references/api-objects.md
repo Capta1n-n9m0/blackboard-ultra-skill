@@ -64,7 +64,7 @@ file keeps its own name. Chrome only allows the local fetch because the
 server answers the preflight with `Access-Control-Allow-Private-Network:
 true`; without it the fetch hangs silently.
 
-**A stale blob once (2026-09-24, CSCI 1101).** A PDF re-rendered on disk
+**A stale blob once (2026-09-24).** A PDF re-rendered on disk
 (220 426 -> 238 557 bytes, `ls` already showed the new size) was read with
 `bb.localBlob` and came back at the **old** size, although `localFetch`
 sends `cache:'no-store'` and `serve_local.py` keeps no cache. The same
@@ -75,7 +75,7 @@ and when replacing a file add a `?v=` query.
 After an upload read the item back and compare its size with the file on
 disk: a re-rendered PDF that was not re-uploaded is the usual mistake.
 
-**Reading the stored size (NLP, 2026-09-29).** The public attachments list
+**Reading the stored size (2026-09-29).** The public attachments list
 (`GET P/contents/{id}/attachments`) has no size, but the internal item has:
 `GET I/contents/{id}` → `contentDetail['resource/x-bb-file'].file.fileSize`
 (bytes, with `fileName`). Six PDFs/zips and a 4.26 MB zip read back
@@ -179,7 +179,7 @@ Two routes, both work:
   contentDetail:{'resource/x-bb-courselink':{linkSourceId:<forumItemId>, linkSourceTable:'CONTENT'}}}`,
   then the opening post `POST I/discussionboards/default/forums/{forumId}/messages`.
 
-### Posting messages into a discussion (2026-09-17, CSCI 1101)
+### Posting messages into a discussion (2026-09-17)
 
 A **top-level post is a reply to the opening post**, not to the forum:
 
